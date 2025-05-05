@@ -16,7 +16,7 @@ from dataset import (
     _PCA,
     compile_windowed_information,
 )
-from utils import load_model, sort_key
+from utils import load_model, sort_key, majority_vote
 from tqdm import tqdm
 
 
@@ -51,6 +51,7 @@ def infer_dataset(
             experimental_feature_vector = _PCA(fv, load_path=pca_path)
             results = model.predict(experimental_feature_vector)
 
+            results = majority_vote(results, window_length)
             all_results.append(results)
         except:
             print(f"Feature vector for well {well_id} contains NaNs")
