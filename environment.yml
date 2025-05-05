@@ -1,11 +1,11 @@
 name: zebrafish_behavior
 dependencies:
-  - python >=3.10.0,<3.11.0a
+  - python
   - numpy
   - pandas
   - xarray
   - opencv
-  - scikit-learn
+  - scikit-learn==1.5.1
   - scikit-image
   - seaborn
   - netcdf4
