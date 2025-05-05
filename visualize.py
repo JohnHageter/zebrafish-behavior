@@ -534,6 +534,9 @@ def plot_wellplate_behavior_summary(behavior_results, *, classes):
     for i in range(N_wells):
         counts[i, :] = np.bincount(behavior_results[i, :].astype(int), minlength=N_labels)
     counts = counts.reshape((rows, columns, N_labels))
+    # invert class labels, counts, and colors to display
+    # pie charts with clockwise rotation
+    classes = [c for c in classes][::-1]
     counts = np.flip(counts, axis=-1)
 
     colors = list(ethogram_colors.values())
