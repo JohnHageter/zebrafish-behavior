@@ -9,8 +9,8 @@ Helper functions used to load and save models and datasets as well as define par
 import pickle
 import numpy as np
 from datetime import datetime
-from scipy.stats import shapiro, mannwhitneyu
 from pathlib import Path
+import pandas as pd
 import xarray as xr
 
 
@@ -176,3 +176,17 @@ def get_wellplate_config(dataset):
         raise RuntimeError("Only 24 and 96 well plates are currently supported.")
 
     return well_plate, well_radius, behavior_mapping
+
+
+def get_results_dataframe(tracking_metadata, results):
+    # transpose results so that frame number is row and columns are well index
+    results = results.T.astype(np.uint8)
+
+    well_ids = np.asarray(tracking_metadata.well_id)
+    sorted_well_ids = np.array(sorted(well_ids.flatten(), key=sort_key))
+
+    df = pd.DataFrame(data=results, columns=sorted_well_ids)
+
+    df.index.name = 'Frame Number'
+
+    return df

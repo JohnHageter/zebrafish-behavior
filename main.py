@@ -9,15 +9,12 @@ as ethograms aligned with pose estimation kinematic metrics as well as
 exported in tabular CSV form.
 """
 
-import xarray as xr
-from utils import behavior_mapping_24wp, behavior_mapping_96wp
 from infer_dataset import infer_dataset
-from tracking_data_analysis import filter_anomalies
 from pathlib import Path
+from tracking_data_analysis import filter_anomalies
+from utils import behavior_mapping_24wp, behavior_mapping_96wp, get_results_dataframe
 from visualize import visualize_inference_results
-import numpy as np
-from utils import sort_key
-import pandas as pd
+import xarray as xr
 
 
 dataset_path = '/path/to/tracked_dataset_folder'
@@ -31,17 +28,19 @@ tracking_metadata = xr.open_dataset(dataset_path / 'tracking_metadata.nc')
 output_path = dataset_path / 'inferred_behavior_results'
 output_path.mkdir(exist_ok=True)
 
+models_directory = Path(__file__).parent / 'models'
+
 well_plate = tracking_metadata.wellplate_config_rows * tracking_metadata.wellplate_config_columns
 if well_plate == 96:
     well_radius = 0.004  # boundary threshold in m
     behavior_mapping = behavior_mapping_96wp
-    pca_path = '/path/to/96wp/20240911_pca_model_RFC.pkl'
-    model_path = '/path/to/96wp/20240911_model_RFC.pkl'
+    pca_path = models_directory / '96wp/20240911_pca_model_RFC.pkl'
+    model_path = models_directory / '96wp/20240911_model_RFC.pkl'
 elif well_plate == 24:
     well_radius = 0.0085  # boundary threshold in m
     behavior_mapping = behavior_mapping_24wp
-    pca_path = '/path/to/24wp/20240814_pca_model_RFC.pkl'
-    model_path = '/path/to/24wp/20240814_model_RFC.pkl'
+    pca_path = models_directory / '24wp/20240814_pca_model_RFC.pkl'
+    model_path = models_directory / '24wp/20240814_model_RFC.pkl'
 
 tracking_metadata.tracking_information[...], _ = filter_anomalies(
     tracking_metadata,
@@ -62,18 +61,6 @@ visualize_inference_results(
     output_path=output_path,
 )
 
-def get_results_dataframe(tracking_metadata, results):
-    # transpose results so that frame number is row and columns are well index
-    results = results.T.astype(np.uint8)
-
-    well_ids = np.asarray(tracking_metadata.well_id)
-    sorted_well_ids = np.array(sorted(well_ids.flatten(), key=sort_key))
-
-    df = pd.DataFrame(data=results, columns=sorted_well_ids)
-
-    return df
-
 df = get_results_dataframe(tracking_metadata, results)
-df.index.name = 'Frame Number'
 output_csv_path = output_path / f'behavior_results.csv'
 df.to_csv(output_csv_path)
