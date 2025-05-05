@@ -27,7 +27,6 @@ def infer_dataset(
         pca_path,
         model_path,
         output_filepath=None,
-        stimulus="none"
 ):
     well_ids = np.asarray(tracking_dataset.well_id)
     sorted_well_ids = np.array(sorted(well_ids.flatten(), key=sort_key))
@@ -52,7 +51,7 @@ def infer_dataset(
             experimental_feature_vector = _PCA(fv, load_path=pca_path)
             results = model.predict(experimental_feature_vector)
 
-            results = majority_vote(results, window_length, stimulus)
+            results = majority_vote(results, window_length)
             all_results.append(results)
         except:
             print(f"Feature vector for well {well_id} contains NaNs")

@@ -25,8 +25,6 @@ dataset_path = Path(dataset_path)
 
 tracking_metadata = xr.open_dataset(dataset_path / 'tracking_metadata.nc')
 
-stimulus = 'none' # 'none' or 'acoustic'
-
 output_path = dataset_path / 'inferred_behavior_results'
 output_path.mkdir(exist_ok=True)
 
@@ -54,7 +52,6 @@ results = infer_dataset(
     window_length=window_length,
     pca_path=pca_path,
     model_path=model_path,
-    stimulus=stimulus
 )
 
 visualize_inference_results(

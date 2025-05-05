@@ -192,8 +192,8 @@ def get_results_dataframe(tracking_metadata, results):
     return df
 
 
-def majority_vote(results, window_length, stimulus):
-    num_time_points = results.shape[0] + window_length - 1
+def majority_vote(results, window_length):
+    num_time_points = results.shape[0] + window_length
     time_point_votes = np.zeros((num_time_points,), dtype=int)
 
     vote_counts = [list() for _ in range(num_time_points)]
@@ -204,10 +204,6 @@ def majority_vote(results, window_length, stimulus):
 
     for i, votes in enumerate(vote_counts):
         if votes:
-            # Cbend trumps all other votes
-            if votes.count(2) >= 2 and stimulus == "acoustic":
-                time_point_votes[i] = 2
-            else:
-                time_point_votes[i] = max(set(votes), key=votes.count)
+            time_point_votes[i] = max(set(votes), key=votes.count)
 
     return time_point_votes
