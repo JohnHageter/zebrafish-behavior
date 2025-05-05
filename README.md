@@ -25,16 +25,16 @@ mamba activate zebrafish_behavior
 1) In the `main.py` script, modify the `dataset_path` to the filepath to the 
 MCAM dataset for analysis.
 
-2) In the `main.py` script, modify the `pca_path` and `model_path` to the filepaths of the PCA 
-and RFC models. These are two different `.pkl` files and a pair exists for both 96- and 24-well 
-plate configurations.
-
-3) Run the `main.py` script. Results are saved in a subdirectory `inferred_behavior_results` within 
+2) Run the `main.py` script. Results are saved in a subdirectory `inferred_behavior_results` within 
 the dataset folder.
 
+<br>
+
+![Well B5 Metrics Ethogram](figures/well_B5_metrics_ethogram.png)
 
 ![Well Plate Behavior Summary](figures/wellplate_behavior_summary.png)
 
+<br>
 
 For more information, please read our preprint:
 

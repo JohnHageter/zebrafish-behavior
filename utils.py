@@ -9,8 +9,8 @@ Helper functions used to load and save models and datasets as well as define par
 import pickle
 import numpy as np
 from datetime import datetime
-from scipy.stats import shapiro, mannwhitneyu
 from pathlib import Path
+import pandas as pd
 import xarray as xr
 
 
@@ -177,16 +177,31 @@ def get_wellplate_config(dataset):
 
     return well_plate, well_radius, behavior_mapping
 
+
+def get_results_dataframe(tracking_metadata, results):
+    # transpose results so that frame number is row and columns are well index
+    results = results.T.astype(np.uint8)
+
+    well_ids = np.asarray(tracking_metadata.well_id)
+    sorted_well_ids = np.array(sorted(well_ids.flatten(), key=sort_key))
+
+    df = pd.DataFrame(data=results, columns=sorted_well_ids)
+
+    df.index.name = 'Frame Number'
+
+    return df
+
+
 def majority_vote(results, window_length, stimulus):
     num_time_points = results.shape[0] + window_length - 1
     time_point_votes = np.zeros((num_time_points,), dtype=int)
-    
+
     vote_counts = [list() for _ in range(num_time_points)]
-    
+
     for window_idx, prediction in enumerate(results):
         for time_point in range(window_idx, window_idx + window_length):
             vote_counts[time_point].append(prediction)
-    
+
     for i, votes in enumerate(vote_counts):
         if votes:
             # Cbend trumps all other votes
@@ -194,5 +209,5 @@ def majority_vote(results, window_length, stimulus):
                 time_point_votes[i] = 2
             else:
                 time_point_votes[i] = max(set(votes), key=votes.count)
-    
+
     return time_point_votes

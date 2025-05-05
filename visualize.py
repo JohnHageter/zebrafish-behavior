@@ -27,8 +27,6 @@ from matplotlib import cm
 from math import isnan
 from imageio import get_writer
 import cv2
-from sklearn.metrics import confusion_matrix
-import itertools
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from pathlib import Path
@@ -319,7 +317,6 @@ def visualize_tracking_metrics(tracking_metadata, output_path):
         })
         well_index = np.where(well_ids == well_id)
         distance_traveled = np.asarray(well_data.movement_metrics)[:, 0] * 1E3  # mm
-        tail_angle = np.asarray(well_data.tail_information)[:, 0, 0]
         tail_angles = np.asarray(well_data.tail_information)[:, :, 0]
         heading_difference = heading_differences[:, well_index[0], well_index[1]]
 
@@ -446,12 +443,7 @@ def plot_metrics_ethogram(
             colored[np.all(colored == 0, axis=-1)] = 255
             ethogram[i * height:(i + 1) * height] = colored
 
-        # offset the frames by half the hard coded window length
-        offset = (window_length // 2)
-        offset_ethogram = np.ones((N_labels * height, N_columns + offset, 3), dtype=int) * 255
-        offset_ethogram[:, offset:] = ethogram
-
-        axs[plot_index].imshow(offset_ethogram, aspect='auto')
+        axs[plot_index].imshow(ethogram, aspect='auto')
         y_ticks = np.linspace(height // 2, ethogram.shape[0] - height // 2, N_labels)
         axs[plot_index].set_yticks(y_ticks)
 
