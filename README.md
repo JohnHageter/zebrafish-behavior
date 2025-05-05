@@ -2,24 +2,17 @@
 
 ## Description
 The goal of this project is to develop automated software to detect and quantify motor 
-behaviors in zebrafish using the Multi-Camera Array Microscope (MCAM) by Ramona Optics Inc. 
+behaviors in zebrafish using the Kestrel Multi-Camera Array Microscope (MCAM) by Ramona Optics Inc. 
 
 ![Summary Figure](assets/summary_figure.png)
 
 
 ## Behaviors of Interest
 
-**Scoot**  
-![Scoot](assets/scoot.gif)
+| **Scoot** | **Turn** | **Acoustic Startle Like Behavior (AsLB)** | **Visual Startle Like Behavior (VsLB)** |
+|----------|----------|-------------------------------------------|-----------------------------------------|
+| <img src="assets/scoot.gif" width="280"/> | <img src="assets/turn.gif" width="290"/> | <img src="assets/aslb.gif" width="250"/> | <img src="assets/vslb.gif" width="260"/> |
 
-**Turn**  
-![Turn](assets/turn.gif)
-
-**Acoustic Startle Like Behavior (AsLB)**  
-![AsLB](assets/aslb.gif)
-
-**Visual Startle Like Behavior (VsLB)**  
-![VsLB](assets/vslb.gif)
 
 ## Installation
 Mambaforge can be installed with the following commands on Linux:
@@ -57,6 +50,7 @@ For more information, please read our preprint:
 We would like to acknowledge the assistance from Dr. John Hageter and Dr. Eric Horstick of 
 West Virginia University in helping us develop and validate the functionality of the 
 protocol outlined here.
+ 
 
 ## License
 [BSD 3-Clause](LICENSE)
