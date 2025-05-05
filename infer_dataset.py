@@ -23,6 +23,7 @@ from tqdm import tqdm
 def infer_dataset(
         tracking_dataset,
         window_length,
+        well_plate,
         *,
         pca_path,
         model_path,
@@ -43,7 +44,7 @@ def infer_dataset(
 
         aligned_dataset = align_windowed_dataset(well_data)
         feature_vector = flatten_feature_vectors(aligned_dataset)
-        feature_vector = preprocess_vectors(feature_vector)
+        feature_vector = preprocess_vectors(feature_vector, well_plate)
 
         try:
             fv = feature_vector.copy()
