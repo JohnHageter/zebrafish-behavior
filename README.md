@@ -32,9 +32,13 @@ plate configurations.
 3) Run the `main.py` script. Results are saved in a subdirectory `inferred_behavior_results` within 
 the dataset folder.
 
+<br>
+
+![Well B5 Metrics Ethogram](figures/well_B5_metrics_ethogram.png)
 
 ![Well Plate Behavior Summary](figures/wellplate_behavior_summary.png)
 
+<br>
 
 For more information, please read our preprint:
 
