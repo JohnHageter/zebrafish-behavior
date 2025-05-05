@@ -62,5 +62,3 @@ def infer_dataset(
         np.save(output_filepath, all_results)
 
     return all_results
-
-
