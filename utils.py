@@ -190,3 +190,20 @@ def get_results_dataframe(tracking_metadata, results):
     df.index.name = 'Frame Number'
 
     return df
+
+
+def majority_vote(results, window_length):
+    num_time_points = results.shape[0] + window_length
+    time_point_votes = np.zeros((num_time_points,), dtype=int)
+
+    vote_counts = [list() for _ in range(num_time_points)]
+
+    for window_idx, prediction in enumerate(results):
+        for time_point in range(window_idx, window_idx + window_length):
+            vote_counts[time_point].append(prediction)
+
+    for i, votes in enumerate(vote_counts):
+        if votes:
+            time_point_votes[i] = max(set(votes), key=votes.count)
+
+    return time_point_votes
