@@ -16,7 +16,7 @@ from dataset import (
     _PCA,
     compile_windowed_information,
 )
-from utils import load_model, sort_key
+from utils import load_model, sort_key, majority_vote
 from tqdm import tqdm
 
 
@@ -65,22 +65,3 @@ def infer_dataset(
     return all_results
 
 
-def majority_vote(results, window_length, stimulus):
-    num_time_points = results.shape[0] + window_length - 1
-    time_point_votes = np.zeros((num_time_points,), dtype=int)
-    
-    vote_counts = [list() for _ in range(num_time_points)]
-    
-    for window_idx, prediction in enumerate(results):
-        for time_point in range(window_idx, window_idx + window_length):
-            vote_counts[time_point].append(prediction)
-    
-    for i, votes in enumerate(vote_counts):
-        if votes:
-            # Cbend trumps all other votes
-            if votes.count(2) >= 2 and stimulus == "acoustic":
-                time_point_votes[i] = 2
-            else:
-                time_point_votes[i] = max(set(votes), key=votes.count)
-    
-    return time_point_votes
