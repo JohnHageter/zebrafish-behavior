@@ -23,7 +23,6 @@ from tqdm import tqdm
 def infer_dataset(
         tracking_dataset,
         window_length,
-        well_plate,
         *,
         pca_path,
         model_path,
