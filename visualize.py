@@ -17,10 +17,11 @@ from tracking_data_analysis import (
 from tqdm import tqdm
 import numpy as np
 from utils import (
-    sort_key,
     get_software_frame_rate,
-    get_bin_mode, window_length,
+    get_bin_mode,
+    sort_key,
 )
+from utils import behavior_mapping_24wp_colors as ethogram_colors
 import matplotlib.pyplot as plt
 from skimage.draw import disk
 from matplotlib import cm
@@ -512,15 +513,6 @@ index_array_24 = np.array((
     ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'],
     ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'],
 ))
-
-
-ethogram_colors = {
-    'stationary': '#4C1D4BFF',
-    'scoot': '#811E5AFF',
-    'turn': '#B61657FF',
-    'c-bend': '#E23442FF',
-    'o-bend': '#F2704DFF',
-}
 
 
 def plot_wellplate_behavior_summary(behavior_results, *, classes):

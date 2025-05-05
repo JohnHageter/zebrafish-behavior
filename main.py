@@ -12,7 +12,7 @@ exported in tabular CSV form.
 from infer_dataset import infer_dataset
 from pathlib import Path
 from tracking_data_analysis import filter_anomalies
-from utils import behavior_mapping_24wp, behavior_mapping_96wp, get_results_dataframe
+from utils import get_results_dataframe, get_wellplate_config
 from visualize import visualize_inference_results
 import xarray as xr
 
@@ -30,15 +30,11 @@ output_path.mkdir(exist_ok=True)
 
 models_directory = Path(__file__).parent / 'models'
 
-well_plate = tracking_metadata.wellplate_config_rows * tracking_metadata.wellplate_config_columns
+well_plate, well_radius, behavior_mapping = get_wellplate_config(tracking_metadata)
 if well_plate == 96:
-    well_radius = 0.004  # boundary threshold in m
-    behavior_mapping = behavior_mapping_96wp
     pca_path = models_directory / '96wp/20240911_pca_model_RFC.pkl'
     model_path = models_directory / '96wp/20240911_model_RFC.pkl'
 elif well_plate == 24:
-    well_radius = 0.0085  # boundary threshold in m
-    behavior_mapping = behavior_mapping_24wp
     pca_path = models_directory / '24wp/20240814_pca_model_RFC.pkl'
     model_path = models_directory / '24wp/20240814_model_RFC.pkl'
 
