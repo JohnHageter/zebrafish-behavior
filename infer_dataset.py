@@ -27,6 +27,7 @@ def infer_dataset(
         pca_path,
         model_path,
         output_filepath=None,
+        stimulus="none"
 ):
     well_ids = np.asarray(tracking_dataset.well_id)
     sorted_well_ids = np.array(sorted(well_ids.flatten(), key=sort_key))
@@ -51,6 +52,7 @@ def infer_dataset(
             experimental_feature_vector = _PCA(fv, load_path=pca_path)
             results = model.predict(experimental_feature_vector)
 
+            results = majority_vote(results, window_length, stimulus)
             all_results.append(results)
         except:
             print(f"Feature vector for well {well_id} contains NaNs")
@@ -61,3 +63,24 @@ def infer_dataset(
         np.save(output_filepath, all_results)
 
     return all_results
+
+
+def majority_vote(results, window_length, stimulus):
+    num_time_points = results.shape[0] + window_length - 1
+    time_point_votes = np.zeros((num_time_points,), dtype=int)
+    
+    vote_counts = [list() for _ in range(num_time_points)]
+    
+    for window_idx, prediction in enumerate(results):
+        for time_point in range(window_idx, window_idx + window_length):
+            vote_counts[time_point].append(prediction)
+    
+    for i, votes in enumerate(vote_counts):
+        if votes:
+            # Cbend trumps all other votes
+            if votes.count(2) >= 2 and stimulus == "acoustic":
+                time_point_votes[i] = 2
+            else:
+                time_point_votes[i] = max(set(votes), key=votes.count)
+    
+    return time_point_votes
