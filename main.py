@@ -12,14 +12,12 @@ exported in tabular CSV form.
 from infer_dataset import infer_dataset
 from pathlib import Path
 from tracking_data_analysis import filter_anomalies
-from utils import get_results_dataframe, get_wellplate_config
+from utils import get_results_dataframe, get_wellplate_config, window_length
 from visualize import visualize_inference_results
 import xarray as xr
 
 
 dataset_path = '/path/to/tracked_dataset_folder'
-
-window_length = 40
 
 dataset_path = Path(dataset_path)
 

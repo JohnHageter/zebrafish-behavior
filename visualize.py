@@ -534,9 +534,6 @@ def plot_wellplate_behavior_summary(behavior_results, *, classes):
     for i in range(N_wells):
         counts[i, :] = np.bincount(behavior_results[i, :].astype(int), minlength=N_labels)
     counts = counts.reshape((rows, columns, N_labels))
-    # invert class labels, counts, and colors to display
-    # pie charts with clockwise rotation
-    classes = [c.lower() for c in classes][::-1]
     counts = np.flip(counts, axis=-1)
 
     colors = list(ethogram_colors.values())
@@ -578,7 +575,6 @@ def visualize_inference_results(tracking_metadata, behavior_data, behavior_mappi
     results_path.mkdir(exist_ok=True)
 
     classes = list(behavior_mapping.keys())
-    classes = [c.title() for c in classes]
 
     # tail angles has already been computed, so it is safe to smooth all tracking data
     tracking_metadata.tracking_information[...], _ = denoise_tracking_data(tracking_metadata)
