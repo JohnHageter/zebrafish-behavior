@@ -18,30 +18,30 @@ behavior_mapping_24wp = {
     'stationary': 0,
     'scoot': 1,
     'turn': 2,
-    'AsLB': 3,
-    'VsLB': 4,
+    'aslb': 3,
+    'vslb': 4,
 }
 
 behavior_mapping_96wp = {
     'stationary': 0,
     'movement': 1,
-    'AsLB': 2,
-    'VsLB': 3,
+    'aslb': 2,
+    'vslb': 3,
 }
 
 behavior_mapping_24wp_colors = {
     'stationary': '#4C1D4BFF',
     'scoot': '#811E5AFF',
     'turn': '#B61657FF',
-    'AsLB': '#E23442FF',
-    'VsLB': '#F2704DFF',
+    'aslb': '#E23442FF',
+    'vslb': '#F2704DFF',
 }
 
 behavior_mapping_96wp_colors = {
     'stationary': '#4C1D4BFF',
     'movement': '#811E5AFF',
-    'AsLB': '#E23442FF',
-    'VsLB': '#F2704DFF',
+    'aslb': '#E23442FF',
+    'vslb': '#F2704DFF',
 }
 
 
