@@ -44,6 +44,7 @@ tracking_metadata.tracking_information[...], _ = filter_anomalies(
 results = infer_dataset(
     tracking_metadata,
     window_length=window_length,
+    well_plate=well_plate,
     pca_path=pca_path,
     model_path=model_path,
 )
