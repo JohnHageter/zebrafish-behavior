@@ -1,0 +1,12 @@
+name: zebrafish_behavior
+dependencies:
+  - python >=3.10.0,<3.11.0a
+  - numpy
+  - pandas
+  - xarray
+  - opencv
+  - scikit-learn
+  - scikit-image
+  - seaborn
+  - netcdf4
+  - tqdm
