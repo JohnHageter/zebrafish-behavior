@@ -141,17 +141,8 @@ def _PCA(
     return pca_model.transform(feature_vector)
 
 
-def preprocess_vectors(X, well_plate):
+def preprocess_vectors(X, X_max=1636, X_min=-1636):
     # 20240722 - max and min are computed for
     # the training dataset N = 5,377,320
-    if well_plate == 24:
-        X_max = 1636
-        X_min = -1636
-    elif well_plate == 96:
-        X_max = 738
-        X_min = -698
-    else:
-        raise RuntimeError("Only 24 and 96 well plates are currently supported.")
-
     scaled_X = -1.0 + 2.0 * (X - X_min) / (X_max - X_min)
     return scaled_X
