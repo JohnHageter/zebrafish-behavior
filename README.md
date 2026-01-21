@@ -44,7 +44,11 @@ the dataset folder.
 
 <br>
 
-For more information, please read our preprint:
+For more information, please see our publication in PLoS One: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0335029
+
+Note: MCAM software versions evolve over time. This repository was last tested against MCAM python-owl
+version 0.19.102, and compatibility with newer releases is not guaranteed. Minor code modifications may 
+be required to run with more recent versions.
 
 ## Authors and acknowledgment
 We would like to acknowledge the assistance from Dr. John Hageter and Dr. Eric Horstick of 
